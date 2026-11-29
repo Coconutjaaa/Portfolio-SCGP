@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Projects from my cooperative internship at SCGP (Aug–Dec 2026)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6f8; --surface: #ffffff; --ink: #191919; --ink-2: #555b66; --line: #e4e6ea;
+    --accent: #2a78d6; --ok: #0b7a2a; --ok-soft: #e6f4ea; --bad: #b3261e; --bad-soft: #fbe9e7;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111214; --surface: #191a1d; --ink: #efefef; --ink-2: #a3a8b0; --line: #2c2e33;
+      --accent: #6aa7ee; --ok: #53c556; --ok-soft: #17301b; --bad: #f2867c; --bad-soft: #3a1d1b; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111214; --surface: #191a1d; --ink: #efefef; --ink-2: #a3a8b0; --line: #2c2e33;
+    --accent: #6aa7ee; --ok: #53c556; --ok-soft: #17301b; --bad: #f2867c; --bad-soft: #3a1d1b; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Inter", "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding-top: 56px; padding-bottom: 28px; }
+  header h1 { margin: 0; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+  header p { margin: 10px 0 0; color: var(--ink-2); font-size: 17px; }
+
+  .card { margin-bottom: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 26px; }
+  .card h2 { margin: 0; font-size: clamp(22px, 3vw, 26px); line-height: 1.25; letter-spacing: -.01em; }
+  .sub { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+
+  /* media on the left, short stat boxes on the right */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 18px; align-items: start; margin-top: 20px; }
+  .side { display: flex; flex-direction: column; gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat .label { font-size: 13px; color: var(--ink-2); line-height: 1.35; }
+  .stat .value { margin-top: 2px; font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  .stat .value small { font-size: 14px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .stat .note { font-size: 12.5px; color: var(--ink-2); }
+
+  .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .lbl { display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .block { margin-top: 18px; }
+
+  .lpr { display: grid; grid-template-columns: 1.7fr auto 1fr auto auto; gap: 12px; align-items: center; }
+  .arrow { color: var(--ink-2); font-size: 20px; }
+  .plate-img { border-radius: 8px; border: 1px solid var(--line); }
+  .readout { font-family: "Sarabun", "Inter", sans-serif; font-weight: 600; font-size: 26px; white-space: nowrap; padding: 8px 14px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); }
+
+  .vote { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) auto; gap: 8px; align-items: center; }
+  .vote .f { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .vote .t { padding: 3px 4px; text-align: center; font-family: "Sarabun", "Inter", sans-serif; font-size: 14px; font-weight: 600; }
+  .vote .ok .t { background: var(--ok-soft); color: var(--ok); }
+  .vote .no .t { background: var(--bad-soft); color: var(--bad); }
+  .vote .res { padding-left: 6px; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .vote .res .readout { display: inline-block; margin-top: 4px; font-size: 20px; padding: 4px 10px; }
+
+  .synth { display: grid; grid-template-columns: 70px repeat(6, minmax(0, 1fr)); gap: 8px; align-items: center; }
+  .synth + .synth { margin-top: 8px; }
+  .synth .rl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .synth img { border-radius: 6px; border: 1px solid var(--line); }
+
+  .chip { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 13.5px; font-weight: 600; }
+  footer { padding-top: 20px; padding-bottom: 48px; color: var(--ink-2); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    header { padding-top: 36px; padding-bottom: 20px; }
+    .card { padding: 18px 16px; }
+    .row { grid-template-columns: 1fr; }
+    .side { display: grid; grid-template-columns: 1fr 1fr; }
+    .pair { grid-template-columns: 1fr; }
+    .lpr { grid-template-columns: 1fr; justify-items: start; }
+    .lpr .arrow { transform: rotate(90deg); }
+    .vote { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vote .res { grid-column: 1 / -1; padding-left: 0; }
+    .synth { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .synth .rl { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1 style="margin-top: 40px;">Welcome To Maprao Space,</h1>
+  <h2>Projects from my co-op internship at SCG Packaging (Aug–Dec 2026)</h2>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="waterdrop">
+    <h2>Automated water drop test</h2>
+    <p class="sub">QC lab, SKIC-WS</p>
+    <p class="sub">Times paper water absorption automatically</p>
+    <div class="row">
+      <div class="shot"><video src="assets/waterdrop-test.mp4" poster="assets/waterdrop-test.jpg" width="1280" height="786" controls muted playsinline preload="metadata" aria-label="Screen recording of the water drop test tool running one full test (2× speed)"></video></div>
+      <div class="side">
+        <div class="stat"><div class="label">Status</div><div class="value">In use</div><div class="note">QC lab</div></div>
+        <div class="stat"><div class="label">Est. soft benefit</div><div class="value">THB 1.5M</div><div class="note">per year</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="fraud">
+    <h2>Weighbridge fraud detection</h2>
+    <p class="sub">Timber purchasing, SFT Northeast</p>
+    <p class="sub">License plate reader and vehicle similarity check</p>
+    <div class="row">
+      <div class="lpr">
+        <img class="shot" src="assets/lpr-frame.jpg" width="960" height="540" alt="CCTV frame of a pickup truck on the weighbridge with its plate boxed" loading="lazy">
+        <span class="arrow" aria-hidden="true">→</span>
+        <img class="plate-img" src="assets/lpr-plate.jpg" width="512" height="224" alt="The plate cropped and straightened" loading="lazy">
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="readout">ผย 7096</span>
+      </div>
+      <div class="side">
+        <div class="stat"><div class="label">Plate detection</div><div class="value">99.5%</div><div class="note">mAP@50</div></div>
+        <div class="stat"><div class="label">Plate reading · numeric</div><div class="value">97.7%</div><div class="note">per image</div></div>
+        <div class="stat"><div class="label">Plate reading · Thai letters</div><div class="value">82.7%</div><div class="note">per image</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="lbl">Multi-frame voting</span>
+      <div class="vote">
+        <div class="f no"><img src="assets/vote/v01.jpg" width="256" height="112" alt="Frame read as ผย 4487" loading="lazy"><div class="t">ผย 4487</div></div>
+        <div class="f ok"><img src="assets/vote/v02.jpg" width="256" height="112" alt="Frame read as ผบ 4487" loading="lazy"><div class="t">ผบ 4487</div></div>
+        <div class="f ok"><img src="assets/vote/v03.jpg" width="256" height="112" alt="Frame read as ผบ 4487" loading="lazy"><div class="t">ผบ 4487</div></div>
+        <div class="f no"><img src="assets/vote/v08.jpg" width="256" height="112" alt="Frame read as ยบ 4437" loading="lazy"><div class="t">ยบ 4437</div></div>
+        <div class="f ok"><img src="assets/vote/v09.jpg" width="256" height="112" alt="Frame read as ผบ 4487" loading="lazy"><div class="t">ผบ 4487</div></div>
+        <div class="f ok"><img src="assets/vote/v12.jpg" width="256" height="112" alt="Frame read as ผบ 4487" loading="lazy"><div class="t">ผบ 4487</div></div>
+        <div class="res">22 / 27 frames →<br><span class="readout">ผบ 4487</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="lbl">Synthetic training plates</span>
+      <div class="synth">
+        <span class="rl">Real</span>
+        <img src="assets/synth/real1.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+        <img src="assets/synth/real2.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+        <img src="assets/synth/real3.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+        <img src="assets/synth/real4.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+        <img src="assets/synth/real5.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+        <img src="assets/synth/real6.jpg" width="256" height="112" alt="Real plate crop" loading="lazy">
+      </div>
+      <div class="synth">
+        <span class="rl">Synthetic</span>
+        <img src="assets/synth/fake1.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+        <img src="assets/synth/fake2.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+        <img src="assets/synth/fake3.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+        <img src="assets/synth/fake4.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+        <img src="assets/synth/fake5.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+        <img src="assets/synth/fake6.jpg" width="256" height="112" alt="Synthetic plate" loading="lazy">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="pair">
+          <div><span class="lbl">Weigh-in</span><img class="shot" src="assets/reid-in.jpg" width="960" height="540" alt="Truck on the scale at weigh-in, outline highlighted" loading="lazy"></div>
+          <div><span class="lbl">Weigh-out</span><img class="shot" src="assets/reid-out.jpg" width="960" height="540" alt="Same truck on the scale at weigh-out, outline highlighted" loading="lazy"></div>
+        </div>
+        <span class="chip">Alert to manager when similarity under the threshold</span>
+      </div>
+      <div class="side">
+        <div class="stat"><div class="label">Swapped trucks caught</div><div class="value">90%</div><div class="note">at 5% false alarm</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="pallet">
+    <h2>Pallet tracking</h2>
+    <p class="sub">Pallet counting from truck photos + delivery note OCR</p>
+    <div class="row">
+      <div class="pair">
+        <div><span class="lbl">Side · 6 + 6</span><img class="shot" src="assets/pallet-side.jpg" width="1280" height="720" alt="Side view of a truck with pallet legs boxed, two stacks of 6" loading="lazy"></div>
+        <div><span class="lbl">Rear · 6</span><img class="shot" src="assets/pallet-rear.jpg" width="1280" height="720" alt="Rear view of the same truck, one stack of 6 boxed" loading="lazy"></div>
+      </div>
+      <div class="side">
+        <div class="stat"><div class="label">Pallet detection</div><div class="value">96.5%</div><div class="note">mAP@50</div></div>
+        <div class="stat"><div class="label">Exact count</div><div class="value">94%</div><div class="note">58 / 62 trucks</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Thammanat Lerdwijitjarud · <a href="mailto:maprao.c@gmail.com">maprao.c@gmail.com</a>
+</footer>
+
+</body>
+</html>
